@@ -30,7 +30,7 @@ jobs:
               fi
             fi
           done
-          cp dist/autotool-26.4.jar dist/autotool.jar
+          cp dist/autotool-26.4.1.jar dist/autotool.jar
 
       - name: Upload Release
         uses: svenstaro/upload-release-action@v2

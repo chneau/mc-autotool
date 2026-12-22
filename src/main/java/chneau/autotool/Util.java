@@ -64,6 +64,18 @@ public class Util {
 	public static boolean isCurrentPlayer(net.minecraft.world.entity.Entity o) {
 		return Minecraft.getInstance().player != null && Minecraft.getInstance().player.equals(o);
 	}
+//? if >=26.4 {
+	private static final java.nio.FloatBuffer MOUSE_POS = org.lwjgl.BufferUtils.createFloatBuffer(2);
+
+	public static boolean isLeftPressed(Minecraft c) {
+		return (org.lwjgl.sdl.SDLMouse.SDL_GetMouseState(MOUSE_POS, MOUSE_POS)
+				& org.lwjgl.sdl.SDLMouse.SDL_BUTTON_LMASK) != 0;
+	}
+//?} else {
+/*	public static boolean isLeftPressed(Minecraft c) {
+		return c.mouseHandler.isLeftPressed();
+	}
+*///?}
 	public static void click(Minecraft c, int id, int s, int b, net.minecraft.world.inventory.ContainerInput t) {
 		if (c.gameMode != null && c.player != null)
 			c.gameMode.handleContainerInput(id, s, b, t, c.player);

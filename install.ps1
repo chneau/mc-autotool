@@ -36,7 +36,7 @@ try {
 } catch {}
 
 if ($Latest -or $Version -eq "latest" -or [string]::IsNullOrWhiteSpace($Version)) {
-    $TargetVersion = "26.4"
+    $TargetVersion = "26.4.1"
     Write-Host "[1/4] Selected version: $TargetVersion (latest)" -ForegroundColor Green
 } else {
     $TargetVersion = $Version.TrimStart("v")
@@ -74,9 +74,7 @@ if (-not $NoFabric) {
             Write-Host "  -> Downloading Fabric Installer..." -ForegroundColor Gray
             Invoke-WebRequest -Uri $installerUrl -OutFile $tempInstaller -UseBasicParsing
 
-            # Determine mcversion argument (support snapshots e.g. 26.4-snapshot-1)
             $mcVerArg = $TargetVersion
-            if ($TargetVersion -eq "26.4") { $mcVerArg = "26.4-snapshot-1" }
 
             Write-Host "  -> Running Fabric Installer for Minecraft $mcVerArg..." -ForegroundColor Gray
             $process = Start-Process -FilePath $javaPath -ArgumentList "-jar", "`"$tempInstaller`"", "client", "-mcversion", "$mcVerArg", "-dir", "`"$MinecraftDir`"" -NoNewWindow -Wait -PassThru
@@ -117,7 +115,7 @@ if (-not $fapiUrl) {
     try {
         $modrinthApi = "https://api.modrinth.com/v2/project/fabric-api/version?loaders=%5B%22fabric%22%5D"
         $fapiVersions = Invoke-RestMethod -Uri $modrinthApi -Headers @{"User-Agent"="mc-autotool-installer"} -UseBasicParsing
-        $matchedVersion = $fapiVersions | Where-Object { ($_.game_versions -contains $TargetVersion) -or ($_.version_number -like "*+$TargetVersion*") -or ($_.game_versions -contains "$TargetVersion-snapshot-1") } | Select-Object -First 1
+        $matchedVersion = $fapiVersions | Where-Object { ($_.game_versions -contains $TargetVersion) -or ($_.version_number -like "*+$TargetVersion*") } | Select-Object -First 1
         if ($matchedVersion) {
             $primaryFile = ($matchedVersion.files | Where-Object { $_.primary -eq $true } | Select-Object -First 1)
             if (-not $primaryFile) { $primaryFile = $matchedVersion.files[0] }
@@ -157,7 +155,7 @@ Write-Host "[4/4] Checking mc-autotool ($TargetVersion)..." -ForegroundColor Yel
 
 $autotoolAsset = $null
 if ($releaseInfo -and $releaseInfo.assets) {
-    $autotoolAsset = $releaseInfo.assets | Where-Object { $_.name -eq "autotool-$TargetVersion.jar" -or ($TargetVersion -eq "26.4" -and $_.name -eq "autotool.jar") } | Select-Object -First 1
+    $autotoolAsset = $releaseInfo.assets | Where-Object { $_.name -eq "autotool-$TargetVersion.jar" -or ($TargetVersion -eq "26.4.1" -and $_.name -eq "autotool.jar") } | Select-Object -First 1
 }
 
 $remoteDateStr = ""
@@ -173,7 +171,7 @@ if ($autotoolAsset) {
 
 $autotoolUrl = if ($autotoolAsset -and $autotoolAsset.browser_download_url) {
     $autotoolAsset.browser_download_url
-} elseif ($TargetVersion -eq "26.4" -or $TargetVersion -eq "latest") {
+} elseif ($TargetVersion -eq "26.4.1" -or $TargetVersion -eq "latest") {
     "https://github.com/chneau/mc-autotool/releases/latest/download/autotool.jar"
 } else {
     "https://github.com/chneau/mc-autotool/releases/latest/download/autotool-$TargetVersion.jar"

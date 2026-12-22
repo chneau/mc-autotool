@@ -11,20 +11,29 @@ A powerful utility mod for Minecraft Fabric that automates tedious tasks like to
 Run this in **PowerShell** to automatically set up the Fabric profile, install the matching Fabric API, and download Autotool:
 
 ```powershell
-# Install for the latest supported Minecraft version (26.4)
+# Install for the latest supported Minecraft version (26.4.1)
 irm mc.neau.pro | iex
 ```
 
 > **Note:** `mc.neau.pro` is a short Cloudflare redirect to [`https://raw.githubusercontent.com/chneau/mc-autotool/master/install.ps1`](https://raw.githubusercontent.com/chneau/mc-autotool/master/install.ps1).
 
-To install for a specific supported Minecraft version (e.g. `26.3`, `26.2`, `26.1`), pass the `-Version` parameter:
+To install for a specific supported Minecraft version (e.g. `26.4`, `26.3`, `26.2`, `26.1.2`, `26.1.1`, `26.1`), pass the `-Version` parameter:
 
 ```powershell
+# Install for Minecraft 26.4
+& ([scriptblock]::Create((irm mc.neau.pro))) -Version 26.4
+
 # Install for Minecraft 26.3
 & ([scriptblock]::Create((irm mc.neau.pro))) -Version 26.3
 
 # Install for Minecraft 26.2
 & ([scriptblock]::Create((irm mc.neau.pro))) -Version 26.2
+
+# Install for Minecraft 26.1.2
+& ([scriptblock]::Create((irm mc.neau.pro))) -Version 26.1.2
+
+# Install for Minecraft 26.1.1
+& ([scriptblock]::Create((irm mc.neau.pro))) -Version 26.1.1
 
 # Install for Minecraft 26.1
 & ([scriptblock]::Create((irm mc.neau.pro))) -Version 26.1
@@ -47,9 +56,12 @@ rm "$env:APPDATA\.minecraft\mods\autotool.jar"
 
 ## 📅 Supported Minecraft Versions
 
-- **Minecraft 26.4** (Latest)
+- **Minecraft 26.4.1** (Latest)
+- **Minecraft 26.4**
 - **Minecraft 26.3**
 - **Minecraft 26.2**
+- **Minecraft 26.1.2**
+- **Minecraft 26.1.1**
 - **Minecraft 26.1**
 
 ---
@@ -180,9 +192,12 @@ Compiled mod JARs will be generated in `versions/<mc-version>/build/libs/`.
 
 ### Run Minecraft Client for Testing
 ```bash
+./gradlew run26.4.1
 ./gradlew run26.4
 ./gradlew run26.3
 ./gradlew run26.2
+./gradlew run26.1.2
+./gradlew run26.1.1
 ./gradlew run26.1
 ```
 

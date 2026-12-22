@@ -65,7 +65,7 @@ public class AutoSwap extends BaseModule
 		if (p.getInventory() == null)
 			return;
 		var held = p.getMainHandItem();
-		if (held.isEmpty() && !lastHeld.isEmpty() && c.mouseHandler.isLeftPressed()) {
+		if (held.isEmpty() && !lastHeld.isEmpty() && Util.isLeftPressed(c)) {
 			int r = (lastBreaking != null && c.level != null)
 					? getS().selectAnyTool(p.getInventory(), c.level.getBlockState(lastBreaking))
 					: getS().selectAnyWeapon(p.getInventory());
@@ -75,7 +75,7 @@ public class AutoSwap extends BaseModule
 		lastHeld = held.copy();
 		if (c.hitResult == null)
 			lastBreaking = null;
-		if (!c.mouseHandler.isLeftPressed()) {
+		if (!Util.isLeftPressed(c)) {
 			if (last != -1)
 				Util.selectSlot(client(), last);
 			last = -1;

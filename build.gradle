@@ -3,8 +3,8 @@ plugins {
 }
 
 java {
-	sourceCompatibility = JavaVersion.VERSION_21
-	targetCompatibility = JavaVersion.VERSION_21
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
 }
 
 
@@ -48,9 +48,9 @@ class FabricApiResolver {
 	}
 }
 
-def currentVersion = project.hasProperty('stonecutter') ? stonecutter.current.version : '26.4'
-def mcVer = project.findProperty('minecraft_version') ?: (currentVersion == '26.4' ? '26.4-snapshot-1' : (currentVersion == '26.1' ? '26.1-snapshot-10' : currentVersion))
-def fapiVer = project.findProperty('fabric_api_version') ?: (currentVersion == '26.1' ? '0.143.7+26.1' : FabricApiResolver.get(currentVersion))
+def currentVersion = project.hasProperty('stonecutter') ? stonecutter.current.version : '26.4.1'
+def mcVer = project.findProperty('minecraft_version') ?: currentVersion
+def fapiVer = project.findProperty('fabric_api_version') ?: FabricApiResolver.get(currentVersion)
 
 dependencies {
 	minecraft "com.mojang:minecraft:${mcVer}"

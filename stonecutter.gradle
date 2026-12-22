@@ -2,7 +2,7 @@ plugins {
     id 'dev.kikugie.stonecutter'
 }
 
-stonecutter.active '26.4'
+stonecutter.active '26.4.1'
 
 tasks.register('buildAll') {
     group = 'build'
@@ -21,9 +21,12 @@ subprojects { subproject ->
 def VISIBLE_TASKS = [
     'buildAll',
     'clean',
+    'run26.4.1',
     'run26.4',
     'run26.3',
     'run26.2',
+    'run26.1.2',
+    'run26.1.1',
     'run26.1'
 ] as Set
 
